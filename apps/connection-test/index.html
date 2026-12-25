@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Card Game connection test</title>
+<meta name="theme-color" content="#0f3d2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Card Test">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Connection test</h1>
+  <p id="net" role="status">Checking internet</p>
+</header>
+<main>
+  <p id="alert" class="alert" role="alert" hidden></p>
+
+  <section id="home">
+    <div class="saved">
+      <p id="saved" role="status">Saving to this phone. Keep the page open.</p>
+      <button id="install" hidden>Install on this phone</button>
+      <p id="iosHelp" hidden>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Open it once from the new icon while you still have internet.</p>
+    </div>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="16" autocomplete="off" enterkeyhint="done">
+    <button id="host" class="main">Host a table</button>
+    <button id="join">Join a table</button>
+    <p class="hint">Everyone must be on the same Wi-Fi or hotspot. Allow the camera when asked: it scans the codes, and it lets phones find each other.</p>
+  </section>
+
+  <section id="show" hidden>
+    <h2 id="showTitle"></h2>
+    <p id="showText"></p>
+    <canvas id="qr" role="img" aria-label="QR code for the other phone to scan"></canvas>
+    <button id="toScan" class="main">Scan their code</button>
+    <p id="showWait" role="status" hidden></p>
+    <button id="copyCode">Copy code as text</button>
+    <button id="cancelShow">Cancel</button>
+  </section>
+
+  <section id="scan" hidden>
+    <h2 id="scanTitle"></h2>
+    <p id="scanText" role="status"></p>
+    <video id="cam" playsinline muted></video>
+    <label for="paste">Camera not working? Paste the text code</label>
+    <textarea id="paste" rows="3" autocomplete="off" spellcheck="false"></textarea>
+    <button id="usePaste">Use this text code</button>
+    <button id="cancelScan">Cancel</button>
+  </section>
+
+  <section id="table" hidden>
+    <h2 id="tableTitle"></h2>
+    <p id="tableText"></p>
+    <ul id="players"></ul>
+    <div id="cardArea" hidden><p>Your test card. Only you should see it.</p><p id="card"></p></div>
+    <button id="add" class="main">Add a player</button>
+    <button id="deal">Deal everyone a test card</button>
+    <button id="copy">Copy results</button>
+    <button id="leave">Leave table</button>
+    <div class="todo">
+      <h3>Try these while connected</h3>
+      <ul>
+        <li>Leave it running for 10 minutes.</li>
+        <li>Lock a player's phone for 10 seconds, then unlock it.</li>
+        <li>Switch to another app and come back.</li>
+        <li>Do the same on the host's phone.</li>
+      </ul>
+    </div>
+    <textarea id="resultText" rows="8" readonly hidden aria-label="Test results"></textarea>
+  </section>
+</main>
+<script src="qrcode.js"></script>
+<script src="jsqr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
